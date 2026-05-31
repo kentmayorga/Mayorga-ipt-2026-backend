@@ -26,9 +26,9 @@ async function initialize() {
 
   const host = process.env.DB_HOST || databaseConfig.host; // Uses env DB host or local config host.
   const port = process.env.DB_PORT ? parseInt(process.env.DB_PORT, 10) : (databaseConfig.port || 3306); // Uses env DB port or default 3306.
-  const user = process.env.DB_USER || databaseConfig.user; // Uses env DB user or local config user.
-  const password = process.env.DB_PASSWORD || databaseConfig.password; // Uses env DB password or local config password.
-  const database = process.env.DB_NAME || databaseConfig.database; // Uses env DB name or local config database.
+  const user = process.env.DB_USER || databaseConfig?.user || 'root';
+  const password = process.env.DB_PASSWORD || databaseConfig?.password || '';
+  const database = process.env.DB_NAME || databaseConfig?.database || 'my_db'; // Uses env DB name or local config database.
   const ssl = process.env.DB_SSL === 'true'; // Enables SSL if DB_SSL is true.
 
   const connection = await mysql.createConnection({ host, port, user, password }); // Connects to MySQL server.
